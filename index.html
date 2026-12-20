@@ -302,16 +302,15 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       <div class="card">
         <h3>Mavzu boʻyicha slayd</h3>
         <ol class="steps">
-          <li>Mavzuni yozing va soʻrovni tayyorlang.</li>
-          <li>Soʻrovni nusxalab, ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
-          <li>Uning javobini pastga qoʻyib, tugmani bosing.</li>
+          <li>Mavzuni yozing va “Soʻrovni nusxalash” ni bosing.</li>
+          <li>ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
+          <li>Uning javobini pastga qoʻying.</li>
         </ol>
         <label class="field"><span>Ism va familiya (muallif)</span><input type="text" id="gAuthor" class="nm" maxlength="50" autocomplete="name" placeholder="Masalan: Aziza Karimova"></label>
         <label class="field"><span>Mavzu</span><input type="text" id="gTopic" maxlength="120" autocomplete="off" placeholder="Masalan: Amir Temur davlati"></label>
         <label class="field"><span>Slaydlar soni</span><select id="gCount"><option>5</option><option selected>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select></label>
         <div class="actions">
-          <button class="btn primary" id="gPrompt">Soʻrovni tayyorlash</button>
-          <button class="btn" id="gCopy" hidden>Soʻrovni nusxalash</button>
+          <button class="btn primary" id="gPrompt">Soʻrovni nusxalash</button>
         </div>
         <textarea id="gPromptOut" class="promptbox" readonly hidden rows="6" aria-label="Tayyor soʻrov"></textarea>
         <label class="field"><span>AI javobi</span><textarea id="gReply" rows="5" placeholder="AI javobini shu yerga qoʻying"></textarea></label>
@@ -345,7 +344,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       <textarea id="outline" readonly hidden rows="8" aria-label="Taqdimot matni"></textarea>
       <div class="card">
         <h3>Slayd havolasi</h3>
-        <p class="lead">Boshqa joyda tayyorlagan slaydingiz havolasini qoʻying (masalan, Google Slides). Havola “havolasi borlar koʻra oladi” qilib ochilgan boʻlishi kerak.</p>
+        <p class="lead">Slayd havolasini qoʻying. Google Slides oyna ichida koʻrinadi, boshqa havolalar (Telegram va h.k.) yangi oynada ochiladi.</p>
         <label class="field"><span>Havola</span><input type="text" id="sLink" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/presentation/..."></label>
         <div class="actions"><button class="btn primary" id="sShow">Namoyish qilish</button><a class="btn" id="sOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Yangi oynada ochish</a></div>
         <p class="msg" id="sMsg" aria-live="polite"></p>
@@ -379,15 +378,14 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       <h2 id="h-test">Tarix testi</h2>
       <div id="tStart" class="card">
         <ol class="steps">
-          <li>Mavzuni yozing va soʻrovni tayyorlang.</li>
-          <li>Soʻrovni nusxalab, ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
-          <li>Uning javobini pastga qoʻyib, tugmani bosing.</li>
+          <li>Mavzuni yozing va “Soʻrovni nusxalash” ni bosing.</li>
+          <li>ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
+          <li>Uning javobini pastga qoʻying.</li>
         </ol>
         <label class="field"><span>Ism va familiya (sertifikat uchun)</span><input type="text" id="tName" class="nm" maxlength="50" autocomplete="name" placeholder="Masalan: Aziza Karimova"></label>
         <label class="field"><span>Mavzu</span><input type="text" id="tTopic" maxlength="120" autocomplete="off" placeholder="Masalan: Mirzo Ulugʻbek va uning davri"></label>
         <div class="actions">
-          <button class="btn primary" id="tPrompt">Soʻrovni tayyorlash</button>
-          <button class="btn" id="tCopy" hidden>Soʻrovni nusxalash</button>
+          <button class="btn primary" id="tPrompt">Soʻrovni nusxalash</button>
         </div>
         <textarea id="tPromptOut" class="promptbox" readonly hidden rows="6" aria-label="Tayyor soʻrov"></textarea>
         <label class="field"><span>AI javobi</span><textarea id="tReply" rows="5" placeholder="AI javobini shu yerga qoʻying"></textarea></label>
@@ -427,14 +425,13 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       <details class="card">
         <summary>Mavzu boʻyicha oʻyin</summary>
         <ol class="steps">
-          <li>Mavzuni yozing va soʻrovni tayyorlang.</li>
-          <li>Soʻrovni nusxalab, ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
-          <li>Javobini pastga qoʻyib, tugmani bosing. Hamma oʻyin shu mavzu boʻyicha boʻladi.</li>
+          <li>Mavzuni yozing va “Soʻrovni nusxalash” ni bosing.</li>
+          <li>ChatGPT, Claude yoki Gemini ilovasiga qoʻying.</li>
+          <li>Javobini pastga qoʻying. Hamma oʻyin shu mavzu boʻyicha boʻladi.</li>
         </ol>
         <label class="field"><span>Mavzu</span><input type="text" id="oTopic" maxlength="120" autocomplete="off" placeholder="Masalan: Jaloliddin Manguberdi"></label>
         <div class="actions">
-          <button class="btn primary" id="oPrompt">Soʻrovni tayyorlash</button>
-          <button class="btn" id="oCopy" hidden>Soʻrovni nusxalash</button>
+          <button class="btn primary" id="oPrompt">Soʻrovni nusxalash</button>
         </div>
         <textarea id="oPromptOut" class="promptbox" readonly hidden rows="6" aria-label="Tayyor soʻrov"></textarea>
         <label class="field"><span>AI javobi</span><textarea id="oReply" rows="5" placeholder="AI javobini shu yerga qoʻying"></textarea></label>
@@ -563,16 +560,42 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   var EVENTS = [
     { t: "Spitamen Aleksandr bosqiniga qarshi qoʻzgʻolon boshladi", y: -329 },
     { t: "Qutayba ibn Muslim Buxoroni egalladi", y: 709 },
+    { t: "Talas yonida arab va Xitoy (Tang) qoʻshinlari jang qildi", y: 751 },
     { t: "Imom Buxoriy vafot etdi", y: 870 },
+    { t: "Ismoil Somoniy Movarounnahrda hokimiyatni qoʻlga oldi", y: 892 },
+    { t: "Abu Rayhon Beruniy tugʻildi", y: 973 },
+    { t: "Ibn Sino tugʻildi", y: 980 },
+    { t: "Qoraxoniylar Buxoroni egalladi", y: 999 },
+    { t: "Sulton Sanjar Qatvon dashtida magʻlub boʻldi", y: 1141 },
+    { t: "Moʻgʻullar Buxoroni egalladi", y: 1220 },
     { t: "Jaloliddin Manguberdi Sind daryosi boʻyida jang qildi", y: 1221 },
+    { t: "Chingizxon vafot etdi", y: 1227 },
+    { t: "Amir Temur tugʻildi", y: 1336 },
     { t: "Amir Temur Movarounnahrda hokimiyatni qoʻlga oldi", y: 1370 },
+    { t: "Amir Temur Toʻxtamishni Koʻndurcha daryosi boʻyida magʻlub etdi", y: 1391 },
+    { t: "Amir Temur Dehlini egalladi", y: 1398 },
+    { t: "Amir Temur Ankara yonida Boyazid I ni magʻlub etdi", y: 1402 },
     { t: "Amir Temur vafot etdi", y: 1405 },
+    { t: "Ulugʻbek Samarqand hokimi boʻldi", y: 1409 },
     { t: "Ulugʻbek Buxoroda madrasa qurdirdi", y: 1417 },
     { t: "Alisher Navoiy tugʻildi", y: 1441 },
     { t: "Mirzo Ulugʻbek oʻldirildi", y: 1449 },
+    { t: "Zahiriddin Bobur tugʻildi", y: 1483 },
+    { t: "Muhammad Shayboniy Samarqandni egalladi", y: 1500 },
+    { t: "Alisher Navoiy vafot etdi", y: 1501 },
     { t: "Bobur Panipat jangida gʻalaba qozondi", y: 1526 },
+    { t: "Zahiriddin Bobur vafot etdi", y: 1530 },
+    { t: "Qoʻqon xonligi tashkil topdi", y: 1709 },
+    { t: "Nodirshoh Buxoroni bosib oldi", y: 1740 },
     { t: "Toshkent Rossiya imperiyasi tomonidan egallandi", y: 1865 },
-    { t: "Oʻzbekiston mustaqilligi eʼlon qilindi", y: 1991 }
+    { t: "Turkiston general-gubernatorligi tuzildi", y: 1867 },
+    { t: "Samarqand Rossiya imperiyasi tomonidan egallandi", y: 1868 },
+    { t: "Qoʻqon xonligi tugatildi", y: 1876 },
+    { t: "Turkistonda Jizzax qoʻzgʻoloni boʻlib oʻtdi", y: 1916 },
+    { t: "Oʻzbekiston SSR tashkil topdi", y: 1924 },
+    { t: "Oʻzbekiston mustaqilligi eʼlon qilindi", y: 1991 },
+    { t: "Oʻzbekiston Konstitutsiyasi qabul qilindi", y: 1992 },
+    { t: "Milliy valyuta — soʻm muomalaga kiritildi", y: 1994 }
   ];
   function yl(y) { return y < 0 ? "mil. av. " + (-y) : y + "-yil"; }
   var PAIRS = [
@@ -584,7 +607,15 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     { n: "Zahiriddin Bobur", d: "“Boburnoma”" },
     { n: "Imom Buxoriy", d: "“Al-Jomeʼ as-Sahih”" },
     { n: "Jaloliddin Manguberdi", d: "Moʻgʻullarga qarshi kurash" },
-    { n: "Spitamen", d: "Aleksandrga qarshi kurash" }
+    { n: "Spitamen", d: "Aleksandrga qarshi kurash" },
+    { n: "Beruniy", d: "“Hindiston” asari" },
+    { n: "Mahmud Koshgʻariy", d: "“Devonu lugʻotit turk”" },
+    { n: "Ahmad Yassaviy", d: "“Hikmat” sheʼrlari" },
+    { n: "Abdulla Qodiriy", d: "“Oʻtgan kunlar” romani" },
+    { n: "Mahmudxoʻja Behbudiy", d: "“Padarkush” dramasi" },
+    { n: "Muhammad Shayboniy", d: "Shayboniylar sulolasi asoschisi" },
+    { n: "Bahouddin Naqshband", d: "Naqshbandiya tariqati asoschisi" },
+    { n: "Al-Farobiy", d: "“Ikkinchi muallim”" }
   ];
   var WHO = [
     { n: "Amir Temur", h: ["1336-yilda Kesh yaqinida tugʻilgan.", "Samarqandni poytaxt qilgan.", "Temuriylar davlatiga asos solgan."] },
@@ -592,7 +623,14 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     { n: "Alisher Navoiy", h: ["1441-yilda Hirotda tugʻilgan.", "“Xamsa” asarini yozgan.", "Chigʻatoy (eski oʻzbek) tilida ijod qilgan."] },
     { n: "Zahiriddin Bobur", h: ["Andijonda tugʻilgan.", "1526-yilda Panipat jangida gʻalaba qozongan.", "“Boburnoma” asarining muallifi."] },
     { n: "Al-Xorazmiy", h: ["Xorazmda tugʻilgan buyuk olim.", "IX asrda Bagʻdoddagi “Bayt ul-hikma”da ishlagan.", "Uning asari nomidan “algebra” atamasi kelib chiqqan."] },
-    { n: "Jaloliddin Manguberdi", h: ["Xorazmshohlar davlatining oxirgi hukmdori.", "Moʻgʻul bosqiniga qarshi kurashgan.", "1221-yilda Sind daryosi boʻyida Chingizxon bilan jang qilgan."] }
+    { n: "Jaloliddin Manguberdi", h: ["Xorazmshohlar davlatining oxirgi hukmdori.", "Moʻgʻul bosqiniga qarshi kurashgan.", "1221-yilda Sind daryosi boʻyida Chingizxon bilan jang qilgan."] },
+    { n: "Beruniy", h: ["Kath shahrida tugʻilgan.", "Hindistonga safar qilib, u yerni oʻrgangan.", "“Hindiston” asarining muallifi."] },
+    { n: "Ibn Sino", h: ["980-yilda Afshona yaqinida tugʻilgan.", "Yoshligidayoq tabib sifatida mashhur boʻlgan.", "“Tib qonunlari” asarining muallifi."] },
+    { n: "Imom Buxoriy", h: ["810-yilda Buxoroda tugʻilgan.", "Hadis toʻplash uchun koʻp mamlakatlarga safar qilgan.", "“Al-Jomeʼ as-Sahih” asarining muallifi."] },
+    { n: "Mahmud Koshgʻariy", h: ["XI asrda yashagan til olimi.", "Turkiy qabilalar lahjalarini yigʻgan.", "“Devonu lugʻotit turk” asarining muallifi."] },
+    { n: "Spitamen", h: ["Sugʻd hokimlaridan biri.", "Miloddan avvalgi IV asrda yashagan.", "Aleksandr Makedonskiyga qarshi kurash olib borgan."] },
+    { n: "Ahmad Yassaviy", h: ["Turkistonda yashagan mutasavvuf shoir.", "Turkiy tilda “Hikmat”lar yozgan.", "Yassaviylik tariqatining asoschisi."] },
+    { n: "Abdulla Qodiriy", h: ["Oʻzbek romanchiligining asoschisi.", "“Mehrobdan chayon” romanining muallifi.", "“Oʻtgan kunlar” romanini yozgan."] }
   ];
   var TF = [
     { s: "Amir Temur Samarqandni poytaxt qilgan.", v: true, e: "Samarqand Temur davlatining poytaxti edi." },
@@ -604,7 +642,28 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     { s: "Imom Buxoriy Toshkentda tugʻilgan.", v: false, e: "Imom Buxoriy Buxoroda tugʻilgan." },
     { s: "Al-Xorazmiy algebra fanining asoschisi hisoblanadi.", v: true, e: "U algebraga bagʻishlangan mashhur asar yozgan." },
     { s: "Jaloliddin Manguberdi Sind daryosi boʻyida jang qilgan.", v: true, e: "Bu jang 1221-yilda boʻlgan." },
-    { s: "Ibn Sino “Boburnoma” asarini yozgan.", v: false, e: "Ibn Sino “Tib qonunlari”ni yozgan, “Boburnoma” Boburniki." }
+    { s: "Ibn Sino “Boburnoma” asarini yozgan.", v: false, e: "Ibn Sino “Tib qonunlari”ni yozgan, “Boburnoma” Boburniki." },
+    { s: "Amir Temur Ankara jangida Boyazid I ni magʻlub etgan.", v: true, e: "Ankara jangi 1402-yilda boʻlgan." },
+    { s: "Amir Temur Dehlini 1398-yilda egallagan.", v: true, e: "Temurning Hindistonga yurishi 1398-yilda boʻlgan." },
+    { s: "Ulugʻbek rasadxonasi Buxoroda qurilgan.", v: false, e: "Rasadxona Samarqandda qurilgan." },
+    { s: "Beruniy “Qonuni Masʼudiy” asarini yozgan.", v: true, e: "Bu astronomiyaga oid yirik asar." },
+    { s: "Talas jangi 751-yilda arablar va Tang imperiyasi oʻrtasida boʻlgan.", v: true, e: "Jangdan keyin Movarounnahrda arab taʼsiri mustahkamlandi." },
+    { s: "Somoniylar davlatining poytaxti Buxoro edi.", v: true, e: "Somoniylar Buxorodan turib davlatni boshqargan." },
+    { s: "Qoʻqon xonligining poytaxti Xiva edi.", v: false, e: "Qoʻqon xonligining markazi Qoʻqon, Xiva xonligining markazi Xiva edi." },
+    { s: "Mahmud Koshgʻariy “Devonu lugʻotit turk” asarining muallifi.", v: true, e: "Bu turkiy tillar boʻyicha birinchi yirik lugʻat." },
+    { s: "Alisher Navoiy turkiy tilda ijod qilmagan, faqat fors tilida yozgan.", v: false, e: "Navoiy turkiy tilda ijod qilgan va uning ustunligini himoya qilgan." },
+    { s: "Oʻzbekiston Konstitutsiyasi 1992-yil 8-dekabrda qabul qilingan.", v: true, e: "Shu sana Konstitutsiya kuni sifatida nishonlanadi." },
+    { s: "Milliy valyuta — soʻm 1994-yilda muomalaga kiritilgan.", v: true, e: "Soʻm 1994-yil 1-iyulda joriy etilgan." },
+    { s: "Toshkent 1865-yilda Rossiya imperiyasi tomonidan bosib olingan.", v: true, e: "Shundan keyin Turkistonning bosib olinishi davom etdi." },
+    { s: "Turkiston general-gubernatorligining markazi Samarqand edi.", v: false, e: "Markaz Toshkent boʻlgan." },
+    { s: "Abdulla Qodiriy “Oʻtgan kunlar” romanini yozgan.", v: true, e: "Bu oʻzbek adabiyotidagi birinchi yirik roman hisoblanadi." },
+    { s: "Naqshbandiya tariqatining asoschisi Ahmad Yassaviy.", v: false, e: "Asoschisi Bahouddin Naqshband, Yassaviy esa Yassaviylik tariqati asoschisi." },
+    { s: "Amir Temur 1336-yilda tugʻilgan.", v: true, e: "U Kesh (hozirgi Shahrisabz) yaqinida tugʻilgan." },
+    { s: "Al-Farobiy “Ikkinchi muallim” nomi bilan mashhur.", v: true, e: "Birinchi muallim Aristotel hisoblangan." },
+    { s: "Shayboniylar sulolasining asoschisi Zahiriddin Bobur.", v: false, e: "Sulola asoschisi Muhammad Shayboniy." },
+    { s: "Ibn Sino Afshona yaqinida tugʻilgan.", v: true, e: "Afshona Buxoro yaqinida joylashgan." },
+    { s: "Boburnoma chigʻatoy (turkiy) tilida yozilgan.", v: true, e: "Bobur asarini oʻz ona tilida yozgan." },
+    { s: "Qoʻqon xonligi 1876-yilda tugatilgan.", v: true, e: "Xonlik Rossiya imperiyasi tarkibiga kiritilgan." }
   ];
   var DEF = { e: EVENTS, p: PAIRS, w: WHO, t: TF }, CT = "";
 
@@ -713,25 +772,17 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 
   /* ---------- AI soʻrovi va javobni oʻqish ---------- */
   function topicText(t) { return t.replace(/"/g, "'").replace(/[\r\n]+/g, " "); }
+  var SEP = "Javobni faqat quyidagi satrlar koʻrinishida ber. Har satr alohida, boʻlaklar | belgisi bilan ajratilgan. Boshqa hech narsa yozma (tushuntirish, sarlavha, ** belgisi kerak emas).\n";
+  var RULES = "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida (lotin yozuvi, oʻ va gʻ harflarini ʻ belgisi bilan yoz) yoz. Faqat topgan yoki aniq bilgan faktlarni yoz. Sana, ism va raqamlarni oʻylab topma. ";
   function slidePrompt(topic, n) {
-    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" +
-      "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida (lotin yozuvi, oʻ va gʻ harflarini ʻ belgisi bilan yoz) tam " + n + " ta slayd yoz. " +
-      "Faqat topgan yoki aniq bilgan faktlarni yoz. Sana, ism va raqamlarni oʻylab topma.\n" +
-      "1-slayd mavzuga kirish, oxirgisi qisqa xulosa boʻlsin. Har bir slaydda sarlavha \"t\" (45 belgigacha) va matn \"b\" (1-2 qisqa gap, 170 belgigacha) boʻlsin.\n" +
-      "Javobni faqat shu JSON koʻrinishida ber, boshqa hech narsa yozma:\n" +
-      "{\"slides\":[{\"t\":\"...\",\"b\":\"...\"}],\"sources\":[{\"title\":\"...\",\"url\":\"https://...\"}]}\n" +
-      "\"sources\" ga foydalangan sahifalaringni yoz (5 tagacha). Boʻlmasa [] qoldir.";
+    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" + RULES + "Tam " + n + " ta slayd yoz. 1-slayd kirish, oxirgisi qisqa xulosa boʻlsin. Sarlavha 45 belgigacha, matn 1-2 qisqa gap (170 belgigacha).\n" + SEP +
+      "SLAYD | sarlavha | matn\nSLAYD | sarlavha | matn\n... (" + n + " ta)\nMANBA | sahifa nomi | https://... (5 tagacha, foydalangan sahifalaring)";
   }
   function testPrompt(topic) {
-    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" +
-      "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida (lotin yozuvi, oʻ va gʻ harflarini ʻ belgisi bilan yoz) 10 ta test savoli tuz. " +
-      "Har bir toʻgʻri javob aniq va tekshirsa boʻladigan boʻlsin. Sana, ism va raqamlarni oʻylab topma.\n" +
-      "Har bir savolda: \"q\" (savol), \"a\" (bitta toʻgʻri javob), \"w\" (aynan 3 ta notoʻgʻri, ammo ishonarli javob, uzunligi va uslubi toʻgʻri javobga oʻxshash), \"e\" (toʻgʻri javobni tushuntiruvchi bitta qisqa gap) boʻlsin.\n" +
-      "Javobni faqat shu JSON koʻrinishida ber, boshqa hech narsa yozma:\n" +
-      "{\"questions\":[{\"q\":\"...\",\"a\":\"...\",\"w\":[\"...\",\"...\",\"...\"],\"e\":\"...\"}],\"sources\":[{\"title\":\"...\",\"url\":\"https://...\"}]}\n" +
-      "\"sources\" ga foydalangan sahifalaringni yoz (5 tagacha). Boʻlmasa [] qoldir.";
+    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" + RULES + "20 ta test savoli tuz. Savollar oʻrtacha va qiyin darajada boʻlsin: faqat esda qolgan sana yoki ism emas, sabab, oqibat va taqqoslashni ham soʻra. Notoʻgʻri 3 javob ishonarli boʻlsin, uzunligi va uslubi toʻgʻri javobga oʻxshasin.\n" + SEP +
+      "SAVOL | savol | toʻgʻri javob | notoʻgʻri 1 | notoʻgʻri 2 | notoʻgʻri 3 | toʻgʻri javobni tushuntiruvchi bitta qisqa gap\n... (20 ta)\nMANBA | sahifa nomi | https://... (5 tagacha)";
   }
-  function parseReply(text) {
+  function parseJson(text) {
     text = String(text || "").trim();
     var m = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (m) text = m[1];
@@ -739,6 +790,35 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var a = text.indexOf("{"), b = text.lastIndexOf("}");
     if (a >= 0 && b > a) { try { return JSON.parse(text.slice(a, b + 1)); } catch (e) {} }
     return null;
+  }
+  function parseLines(text) {
+    var o = { slides: [], questions: [], events: [], pairs: [], who: [], tf: [], sources: [] };
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      line = line.replace(/[*`#>]/g, "").replace(/^\s*(?:[-•]|\d+[.)])\s*/, "").trim();
+      if (line.charAt(0) === "|") line = line.slice(1);
+      if (line.charAt(line.length - 1) === "|") line = line.slice(0, -1);
+      var p = line.split("|").map(function (x) { return x.trim(); });
+      if (p.length < 2) return;
+      var k = p[0].toUpperCase().replace(/[^A-Z]/g, "");
+      if (k === "SLAYD" && p[1]) o.slides.push({ t: p[1], b: p.slice(2).join(" | ") });
+      else if (k === "SAVOL" && p.length >= 6) o.questions.push({ q: p[1], a: p[2], w: [p[3], p[4], p[5]], e: p[6] || "" });
+      else if (k === "VOQEA" && p.length >= 3) o.events.push({ y: p[1], t: p.slice(2).join(" | ") });
+      else if (k === "JUFT" && p.length >= 3) o.pairs.push({ n: p[1], d: p[2] });
+      else if (k === "KIM" && p.length >= 4) o.who.push({ n: p[1], h: p.slice(2, 5) });
+      else if (k === "GAP" && p.length >= 3) {
+        var t = p[1].toLowerCase().replace(/[^a-z]/g, ""), v = /^(not|false|xato)/.test(t) ? false : /^(tog|true)/.test(t) ? true : null;
+        if (v !== null) o.tf.push({ v: v, s: p[2], e: p[3] || "" });
+      }
+      else if (k === "MANBA") { var u = p[2] || p[1]; if (/^https:\/\//.test(u)) o.sources.push({ title: p[2] ? p[1] : u, url: u }); }
+    });
+    return o;
+  }
+  function parseReply(text) {
+    var v = parseJson(text);
+    if (!v || typeof v !== "object" || Array.isArray(v)) v = {};
+    var L = parseLines(text);
+    Object.keys(L).forEach(function (k) { if (!Array.isArray(v[k]) || !v[k].length) v[k] = L[k]; });
+    return v;
   }
   function renderSources(box, ul, list) {
     ul.innerHTML = ""; var n = 0;
@@ -843,10 +923,10 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var topic = clip($("#gTopic").value, 120), st = $("#gStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#gTopic").focus(); return; }
     if (!needName($("#gAuthor"), st, "Muallif uchun ism va familiyangizni yozing.")) return;
-    var ta = $("#gPromptOut"); ta.value = slidePrompt(topic, +$("#gCount").value || 8); ta.hidden = false; $("#gCopy").hidden = false;
-    status(st, "Soʻrov tayyor. Nusxalab, AI ilovasiga qoʻying, javobni pastga joylang.", "");
+    var ta = $("#gPromptOut"); ta.value = slidePrompt(topic, +$("#gCount").value || 8); copyFrom(ta);
+    status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
-  $("#gCopy").addEventListener("click", function () { copyFrom($("#gPromptOut")); });
+  
   $("#gImport").addEventListener("click", function () {
     var st = $("#gStat"), v = parseReply($("#gReply").value);
     $("#gSrcBox").hidden = true;
@@ -923,10 +1003,11 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     if (u.indexOf("https://") !== 0) { m.textContent = "Havola https:// bilan boshlanishi kerak."; return; }
     try { new URL(u); } catch (e) { m.textContent = "Havola notoʻgʻri yozilgan."; return; }
     deck.link = u; save();
+    op.href = u; op.hidden = false;
+    if (!/^https:\/\/docs\.google\.com\/presentation\//.test(u)) { m.className = "msg"; m.textContent = "Bu havola oyna ichida koʻrinmaydi. “Yangi oynada ochish” ni bosing."; return; }
     var f = document.createElement("iframe");
     f.src = embedUrl(u); f.title = "Slayd namoyishi"; f.setAttribute("allowfullscreen", ""); f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
     box.appendChild(f); box.hidden = false;
-    op.href = u; op.hidden = false;
     m.className = "msg"; m.textContent = "Slayd koʻrinmasa, havola ochiq emas yoki sayt oyna ichida ochilishini taqiqlagan. “Yangi oynada ochish” ni bosing.";
   });
 
@@ -978,10 +1059,10 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var topic = clip($("#tTopic").value, 120), st = $("#tStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#tTopic").focus(); return; }
     if (!needName($("#tName"), st, "Sertifikat uchun ism va familiyangizni yozing.")) return;
-    var ta = $("#tPromptOut"); ta.value = testPrompt(topic); ta.hidden = false; $("#tCopy").hidden = false;
-    status(st, "Soʻrov tayyor. Nusxalab, AI ilovasiga qoʻying, javobni pastga joylang.", "");
+    var ta = $("#tPromptOut"); ta.value = testPrompt(topic); copyFrom(ta);
+    status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
-  $("#tCopy").addEventListener("click", function () { copyFrom($("#tPromptOut")); });
+  
   $("#tImport").addEventListener("click", function () {
     var st = $("#tStat"), v = parseReply($("#tReply").value);
     $("#tSrcBox").hidden = true;
@@ -1002,7 +1083,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     startTest();
   });
   function startTest() {
-    T.qs = shuffle(T.pool.slice()).slice(0, 10).map(function (q) { return { q: q.q, a: q.a, e: q.e, o: shuffle([q.a].concat(q.w)) }; });
+    T.qs = shuffle(T.pool.slice()).slice(0, 15).map(function (q) { return { q: q.q, a: q.a, e: q.e, o: shuffle([q.a].concat(q.w)) }; });
     T.i = 0; T.score = 0; T.wrong = [];
     show("#tQuiz"); renderQ(); window.scrollTo(0, 0);
   }
@@ -1323,16 +1404,12 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 
   /* ---------- mavzu boʻyicha oʻyin ---------- */
   function oyinPrompt(topic) {
-    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" +
-      "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida (lotin yozuvi, oʻ va gʻ harflarini ʻ belgisi bilan yoz) oʻyin uchun maʼlumot tuz. " +
-      "Faqat topgan yoki aniq bilgan faktlarni yoz. Sana, ism va raqamlarni oʻylab topma.\n" +
-      "1) \"events\": 8 ta voqea. Har birida \"t\" (voqea, 100 belgigacha, sanasi matnda yozilmasin) va \"y\" (yil, butun son; miloddan avvalgi boʻlsa minus bilan). Yillar bir-biridan farq qilsin.\n" +
-      "2) \"pairs\": 6 ta juftlik. \"n\" (shaxs yoki atama) va \"d\" (uning ishi yoki asari, 50 belgigacha, nomni takrorlama).\n" +
-      "3) \"who\": 6 ta shaxs. \"n\" (ismi) va \"h\" (3 ta maslahat: birinchisi qiyin, uchinchisi oson; maslahatda ismi aytilmasin).\n" +
-      "4) \"tf\": 12 ta gap. \"s\" (gap), \"v\" (true yoki false; yarmi toʻgʻri boʻlsin), \"e\" (qisqa tushuntirish).\n" +
-      "Javobni faqat shu JSON koʻrinishida ber, boshqa hech narsa yozma:\n" +
-      "{\"events\":[{\"t\":\"...\",\"y\":1405}],\"pairs\":[{\"n\":\"...\",\"d\":\"...\"}],\"who\":[{\"n\":\"...\",\"h\":[\"...\",\"...\",\"...\"]}],\"tf\":[{\"s\":\"...\",\"v\":true,\"e\":\"...\"}],\"sources\":[{\"title\":\"...\",\"url\":\"https://...\"}]}\n" +
-      "\"sources\" ga foydalangan sahifalaringni yoz (5 tagacha). Boʻlmasa [] qoldir.";
+    return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" + RULES + "Oʻyin uchun maʼlumot tuz. Savollar oʻrtacha va qiyin boʻlsin.\n" + SEP +
+      "VOQEA | yil (butun son, miloddan avvalgi boʻlsa minus bilan) | voqea matni (sanasiz) -- 12 ta, yillar har xil\n" +
+      "JUFT | shaxs yoki atama | uning ishi yoki asari (50 belgigacha) -- 8 ta\n" +
+      "KIM | ism | qiyin maslahat | oʻrtacha maslahat | oson maslahat (ismi aytilmasin) -- 8 ta\n" +
+      "GAP | TOGRI yoki NOTOGRI | gap | qisqa tushuntirish -- 20 ta, yarmi notoʻgʻri\n" +
+      "MANBA | sahifa nomi | https://... (5 tagacha)";
   }
   function setCur() {
     $("#oCur").textContent = CT ? "Mavzu: " + CT : "Hozir tayyor savollar bilan oʻynayapsiz. Oʻz mavzungiz uchun yuqoridagi “Mavzu boʻyicha oʻyin” ni oching.";
@@ -1342,10 +1419,10 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   $("#oPrompt").addEventListener("click", function () {
     var topic = clip($("#oTopic").value, 120), st = $("#oStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#oTopic").focus(); return; }
-    var ta = $("#oPromptOut"); ta.value = oyinPrompt(topic); ta.hidden = false; $("#oCopy").hidden = false;
-    status(st, "Soʻrov tayyor. Nusxalab, AI ilovasiga qoʻying, javobni pastga joylang.", "");
+    var ta = $("#oPromptOut"); ta.value = oyinPrompt(topic); copyFrom(ta);
+    status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
-  $("#oCopy").addEventListener("click", function () { copyFrom($("#oPromptOut")); });
+  
   function numY(y) { return typeof y === "number" ? y : (typeof y === "string" && /^-?\d{1,4}$/.test(y.trim()) ? +y : NaN); }
   function bool(v) { return v === true || v === "true" ? true : v === false || v === "false" ? false : null; }
   $("#oImport").addEventListener("click", function () {
