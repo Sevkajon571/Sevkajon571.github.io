@@ -285,6 +285,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
         <p class="eyebrow">TARIX FANI UCHUN</p>
         <h2 id="h-bosh">Xush kelibsiz</h2>
         <p class="tag">Bugun tarixdan nima qilamiz?</p>
+        <p class="tag" style="font-size:.9rem">Sayt yangi oʻzbek alifbosida (Ö, Ğ, Ş, Ç).</p>
         <div class="badges"><span>4 ta vosita</span><span>Roʻyxatdan oʻtish shart emas</span><span>Telefonda ishlaydi</span></div>
         <p class="author">Muallif: <b>Sevinch Toʻraqulova</b></p>
       </div>
@@ -595,7 +596,12 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     { t: "Oʻzbekiston SSR tashkil topdi", y: 1924 },
     { t: "Oʻzbekiston mustaqilligi eʼlon qilindi", y: 1991 },
     { t: "Oʻzbekiston Konstitutsiyasi qabul qilindi", y: 1992 },
-    { t: "Milliy valyuta — soʻm muomalaga kiritildi", y: 1994 }
+    { t: "Milliy valyuta — soʻm muomalaga kiritildi", y: 1994 },
+    { t: "Oʻzbek yozuvi arab alifbosidan lotin alifbosiga oʻtkazildi", y: 1929 },
+    { t: "Oʻzbek yozuvi lotin alifbosidan kirill alifbosiga oʻtkazildi", y: 1940 },
+    { t: "Oʻzbek tiliga davlat tili maqomi berildi", y: 1989 },
+    { t: "Lotin yozuviga asoslangan oʻzbek alifbosini joriy etish toʻgʻrisidagi qonun qabul qilindi", y: 1993 },
+    { t: "Alifboga Ö, Ğ, Ş, Ç harflarini kiritish toʻgʻrisidagi qonunga imzo chekildi", y: 2026 }
   ];
   function yl(y) { return y < 0 ? "mil. av. " + (-y) : y + "-yil"; }
   var PAIRS = [
@@ -663,7 +669,15 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     { s: "Shayboniylar sulolasining asoschisi Zahiriddin Bobur.", v: false, e: "Sulola asoschisi Muhammad Shayboniy." },
     { s: "Ibn Sino Afshona yaqinida tugʻilgan.", v: true, e: "Afshona Buxoro yaqinida joylashgan." },
     { s: "Boburnoma chigʻatoy (turkiy) tilida yozilgan.", v: true, e: "Bobur asarini oʻz ona tilida yozgan." },
-    { s: "Qoʻqon xonligi 1876-yilda tugatilgan.", v: true, e: "Xonlik Rossiya imperiyasi tarkibiga kiritilgan." }
+    { s: "Qoʻqon xonligi 1876-yilda tugatilgan.", v: true, e: "Xonlik Rossiya imperiyasi tarkibiga kiritilgan." },
+    { s: "Yangi alifboda \u200Coʻ\u200C harfi Ö harfi bilan almashtirildi.", v: true, e: "Shuningdek \u200Cgʻ\u200C oʻrniga Ğ yoziladi." },
+    { s: "Yangi alifboda \u200Csh\u200C harf birikmasi Ş harfi bilan almashtirildi.", v: true, e: "Masalan, “şahar”." },
+    { s: "Yangi alifboda \u200Cch\u200C harf birikmasi Q harfi bilan almashtirildi.", v: false, e: "Eski \u200Cch\u200C oʻrniga Ç harfi kiritilgan." },
+    { s: "Yangi alifboda “ng” alohida harf hisoblanmaydi.", v: true, e: "Yangi alifbo 28 ta harf va tutuq belgisidan iborat." },
+    { s: "Oʻzbek yozuvi 1940-yilda lotin alifbosidan kirill alifbosiga oʻtkazilgan.", v: true, e: "1929-yilda esa arab yozuvidan lotinga oʻtilgan edi." },
+    { s: "Oʻzbek yozuvi 1929-yilda kirill alifbosidan lotin alifbosiga oʻtkazilgan.", v: false, e: "1929-yilda arab yozuvidan lotin alifbosiga oʻtilgan." },
+    { s: "Alifbo oʻzgarishi haqidagi qonunga 2026-yil 21-oktyabrda imzo chekilgan.", v: true, e: "Qonunni Prezident imzolagan." },
+    { s: "Oʻzbek tiliga davlat tili maqomi 1989-yilda berilgan.", v: true, e: "Bu qaror 1989-yil 21-oktyabrda qabul qilingan." }
   ];
   var DEF = { e: EVENTS, p: PAIRS, w: WHO, t: TF }, CT = "";
 
@@ -679,6 +693,35 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   }
   var deck;
   $$(".stage").forEach(initStage);
+
+  /* ---------- yangi alifbo (2026): oʻ→ö, gʻ→ğ, sh→ş, ch→ç ---------- */
+  function conv(t) {
+    return t.replace(/ChatGPT/g, "\u0001")
+      .replace(/([oOgG])[ʻ‘’'`]/g, function (m, a) { return a === "o" ? "ö" : a === "O" ? "Ö" : a === "g" ? "ğ" : "Ğ"; })
+      .replace(/sh/g, "ş").replace(/Sh/g, "Ş").replace(/SH/g, "Ş")
+      .replace(/ch/g, "ç").replace(/Ch/g, "Ç").replace(/CH/g, "Ç")
+      .replace(/\u0001/g, "ChatGPT");
+  }
+  /* ZWNJ orasidagi qism oʻzgarmaydi (eski harflarni koʻrsatish uchun) */
+  function nu(t) {
+    if (typeof t !== "string" || !t) return t;
+    return t.split("\u200C").map(function (p, i) { return i % 2 ? p : conv(p); }).join("\u200C");
+  }
+  function nuP(t) { return nu(t).replace(/\u200C/g, ""); }
+  function nuOk(n) { var p = n.parentNode && n.parentNode.nodeName; return p && p !== "SCRIPT" && p !== "STYLE" && p !== "TEXTAREA" && p !== "TITLE"; }
+  function nuText(n) {
+    if (!nuOk(n) || /^\s*https?:/.test(n.nodeValue)) return;
+    var v = nu(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v;
+  }
+  function nuNode(root) {
+    if (root.nodeType === 3) { nuText(root); return; }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), a = [], n;
+    while ((n = w.nextNode())) a.push(n);
+    a.forEach(nuText);
+    if (root.querySelectorAll) $$("[placeholder],[aria-label],[title],[alt]", root).forEach(function (e) {
+      ["placeholder", "aria-label", "title", "alt"].forEach(function (k) { var v = e.getAttribute(k); if (v) { var c = nu(v); if (c !== v) e.setAttribute(k, c); } });
+    });
+  }
 
   /* ---------- umumiy: ism, sertifikat, yutuqlar ---------- */
   var NKEY = "tarix-yoli-name", ME = "";
@@ -702,6 +745,9 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   function certURL(o) {
     var W = 1600, H = 1200, c = document.createElement("canvas"); c.width = W; c.height = H;
     var x = c.getContext("2d"), SAN = "Inter, Arial, system-ui, sans-serif", OR = "#F2561D", YE = "#FAA21B", GR = "#6B6B6B";
+    var _ft = x.fillText, _mt = x.measureText;
+    x.fillText = function (t, a, b) { return _ft.call(x, nuP(String(t)), a, b); };
+    x.measureText = function (t) { return _mt.call(x, nuP(String(t))); };
     x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H);
     /* chap lenta */
     var g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, OR); g.addColorStop(1, YE);
@@ -787,7 +833,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   /* ---------- AI soʻrovi va javobni oʻqish ---------- */
   function topicText(t) { return t.replace(/"/g, "'").replace(/[\r\n]+/g, " "); }
   var SEP = "Javobni faqat quyidagi satrlar koʻrinishida ber. Har satr alohida, boʻlaklar | belgisi bilan ajratilgan. Boshqa hech narsa yozma (tushuntirish, sarlavha, ** belgisi kerak emas).\n";
-  var RULES = "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida (lotin yozuvi, oʻ va gʻ harflarini ʻ belgisi bilan yoz) yoz. Faqat topgan yoki aniq bilgan faktlarni yoz. Sana, ism va raqamlarni oʻylab topma. ";
+  var RULES = "Avval internetdan qidirib, ishonchli manbalarga tayan. Oʻzbek tilida, 2026-yilgi yangi lotin alifbosida yoz: eski \u200Coʻ, gʻ, sh, ch\u200C oʻrniga Ö ö, Ğ ğ, Ş ş, Ç ç yoz (masalan: öqituvçi, boğ, şahar, çiroyli). “ng” alohida harf emas. Tutuq belgisi oʻzgarmaydi. Faqat topgan yoki aniq bilgan faktlarni yoz. Sana, ism va raqamlarni oʻylab topma. ";
   function slidePrompt(topic, n) {
     return "Sen tarix oʻqituvchisisan. Mavzu: \"" + topicText(topic) + "\".\n" + RULES + "Tam " + n + " ta slayd yoz. 1-slayd kirish, oxirgisi qisqa xulosa boʻlsin. Sarlavha 45 belgigacha, matn 1-2 qisqa gap (170 belgigacha).\n" + SEP +
       "SLAYD | sarlavha | matn\nSLAYD | sarlavha | matn\n... (" + n + " ta)\nMANBA | sahifa nomi | https://... (5 tagacha, foydalangan sahifalaring)";
@@ -820,7 +866,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       else if (k === "JUFT" && p.length >= 3) o.pairs.push({ n: p[1], d: p[2] });
       else if (k === "KIM" && p.length >= 4) o.who.push({ n: p[1], h: p.slice(2, 5) });
       else if (k === "GAP" && p.length >= 3) {
-        var t = p[1].toLowerCase().replace(/[^a-z]/g, ""), v = /^(not|false|xato)/.test(t) ? false : /^(tog|true)/.test(t) ? true : null;
+        var t = p[1].toLowerCase().replace(/ö/g, "o").replace(/ğ/g, "g").replace(/[^a-z]/g, ""), v = /^(not|false|xato)/.test(t) ? false : /^(tog|true)/.test(t) ? true : null;
         if (v !== null) o.tf.push({ v: v, s: p[2], e: p[3] || "" });
       }
       else if (k === "MANBA") { var u = p[2] || p[1]; if (/^https:\/\//.test(u)) o.sources.push({ title: p[2] ? p[1] : u, url: u }); }
@@ -925,7 +971,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   });
   function disarm() { clearTimeout(delTimer); delBtn.classList.remove("armed"); delBtn.textContent = "Oʻchirish"; }
   $("#eCopy").addEventListener("click", function () {
-    var txt = deck.name + "\n\n" + deck.slides.map(function (s, i) { return (i + 1) + ". " + s.t + (s.b ? "\n   " + s.b : ""); }).join("\n\n");
+    var txt = nu(deck.name + "\n\n" + deck.slides.map(function (s, i) { return (i + 1) + ". " + s.t + (s.b ? "\n   " + s.b : ""); }).join("\n\n"));
     var box = $("#outline");
     box.value = txt; box.hidden = false;
     function manual() { box.focus(); box.select(); toast("Matnni belgilab nusxalang"); }
@@ -937,7 +983,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var topic = clip($("#gTopic").value, 120), st = $("#gStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#gTopic").focus(); return; }
     if (!needName($("#gAuthor"), st, "Muallif uchun ism va familiyangizni yozing.")) return;
-    var ta = $("#gPromptOut"); ta.value = slidePrompt(topic, +$("#gCount").value || 8); copyFrom(ta);
+    var ta = $("#gPromptOut"); ta.value = nuP(slidePrompt(topic, +$("#gCount").value || 8)); copyFrom(ta);
     status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
   
@@ -987,19 +1033,19 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     if (!window.PptxGenJS) { toast("PowerPoint moduli yuklanmadi. Internetni tekshirib, sahifani yangilang."); return; }
     try {
       var P = new window.PptxGenJS(), D = DSG[deck.design] || DSG["1"], n = deck.slides.length;
-      P.layout = "LAYOUT_16x9"; P.author = deck.author || "Tarix yoʻli"; P.title = deck.name || "Taqdimot";
+      P.layout = "LAYOUT_16x9"; P.author = nu(deck.author || "Tarix yoʻli"); P.title = nu(deck.name || "Taqdimot");
       deck.slides.forEach(function (s, i) {
         var sl = P.addSlide(), c = hx(s.c), fg = D.fg, left = D.al === "left";
         sl.background = { color: D.bg(c) };
         if (D.frame) sl.addShape(P.ShapeType.rect, { x: .25, y: .25, w: 9.5, h: 5.125, fill: { color: D.bg(c) }, line: { color: D.frame, width: 2 } });
         if (D.bar) sl.addShape(P.ShapeType.rect, { x: .5, y: 1.1, w: .12, h: 1.5, fill: { color: c === "111418" || c === "1C1C21" ? "4CC4CC" : c }, line: { color: D.bg(c), width: 0 } });
-        sl.addText(s.t || "", { x: D.bar ? .85 : .7, y: 1.0, w: D.bar ? 8.45 : 8.6, h: 1.6, fontFace: D.tf, fontSize: 34, bold: true, color: D.tc(c), align: D.al, valign: "middle", fit: "shrink" });
-        if (s.b) sl.addText(s.b, { x: D.bar ? .85 : .7, y: 2.8, w: D.bar ? 8.45 : 8.6, h: 2.0, fontFace: D.bf, fontSize: 20, color: fg, align: D.al, valign: "top", fit: "shrink" });
-        if (i === 0 && deck.author) sl.addText("Muallif: " + deck.author, { x: .7, y: 4.85, w: 6.2, h: .4, fontFace: D.bf, fontSize: 14, color: fg, align: "left" });
+        sl.addText(nu(s.t || ""), { x: D.bar ? .85 : .7, y: 1.0, w: D.bar ? 8.45 : 8.6, h: 1.6, fontFace: D.tf, fontSize: 34, bold: true, color: D.tc(c), align: D.al, valign: "middle", fit: "shrink" });
+        if (s.b) sl.addText(nu(s.b), { x: D.bar ? .85 : .7, y: 2.8, w: D.bar ? 8.45 : 8.6, h: 2.0, fontFace: D.bf, fontSize: 20, color: fg, align: D.al, valign: "top", fit: "shrink" });
+        if (i === 0 && deck.author) sl.addText(nu("Muallif: " + deck.author), { x: .7, y: 4.85, w: 6.2, h: .4, fontFace: D.bf, fontSize: 14, color: fg, align: "left" });
         sl.addText((i + 1) + " / " + n, { x: 8.2, y: 4.85, w: 1.4, h: .4, fontFace: D.bf, fontSize: 11, color: fg, align: "right" });
         if (left === false && i === 0 && deck.author) { /* markazlashtirilgan dizaynda muallif chapda qoladi */ }
       });
-      var fn = String(deck.name || "taqdimot").replace(/[^\p{L}\p{N} _-]/gu, "").trim().slice(0, 40) || "taqdimot";
+      var fn = nu(String(deck.name || "taqdimot")).replace(/[^\p{L}\p{N} _-]/gu, "").trim().slice(0, 40) || "taqdimot";
       var pr = P.writeFile({ fileName: fn + ".pptx" });
       if (pr && pr.then) pr.then(function () { toast("Fayl yuklab olindi"); }, function () { toast("Yuklab boʻlmadi. Qayta urinib koʻring."); });
     } catch (e) { toast("Yuklab boʻlmadi. Qayta urinib koʻring."); }
@@ -1073,7 +1119,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var topic = clip($("#tTopic").value, 120), st = $("#tStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#tTopic").focus(); return; }
     if (!needName($("#tName"), st, "Sertifikat uchun ism va familiyangizni yozing.")) return;
-    var ta = $("#tPromptOut"); ta.value = testPrompt(topic); copyFrom(ta);
+    var ta = $("#tPromptOut"); ta.value = nuP(testPrompt(topic)); copyFrom(ta);
     status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
   
@@ -1112,7 +1158,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var box = $("#tOpts"); box.innerHTML = "";
     q.o.forEach(function (o) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "opt";
+      b.type = "button"; b.className = "opt"; b.dataset.t = o;
       var sp = document.createElement("span"); sp.textContent = o;
       var sg = document.createElement("span"); sg.className = "sign"; sg.setAttribute("aria-hidden", "true");
       b.appendChild(sp); b.appendChild(sg);
@@ -1124,7 +1170,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     if (T.locked) return; T.locked = true;
     var q = T.qs[T.i], ok = o === q.a;
     $$(".opt", $("#tOpts")).forEach(function (b) {
-      var t = b.firstChild.textContent;
+      var t = b.dataset.t;
       if (t === q.a) { b.classList.add("good"); b.lastChild.textContent = "✓"; }
       else if (b === btn) { b.classList.add("bad"); b.lastChild.textContent = "✕"; }
     });
@@ -1229,7 +1275,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     });
     M.right.forEach(function (d) {
       var owner = M.pairs.filter(function (p) { return p.d === d; })[0];
-      var b = document.createElement("button"); b.type = "button"; b.className = "mt" + (M.done[owner.n] ? " done" : ""); b.textContent = d;
+      var b = document.createElement("button"); b.type = "button"; b.className = "mt" + (M.done[owner.n] ? " done" : ""); b.textContent = d; b.dataset.t = d;
       b.addEventListener("click", function () {
         if (M.done[owner.n]) return;
         var m = $("#mMsg");
@@ -1241,7 +1287,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
         } else {
           M.mist++; m.textContent = "Notoʻgʻri, yana urinib koʻring."; m.className = "msg bad";
           mRender();
-          var ls = $$(".mt", $("#mLeft"))[selIdx], rs = $$(".mt", $("#mRight")).filter(function (x) { return x.textContent === d; })[0];
+          var ls = $$(".mt", $("#mLeft"))[selIdx], rs = $$(".mt", $("#mRight")).filter(function (x) { return x.dataset.t === d; })[0];
           if (ls) ls.classList.add("shake"); if (rs) rs.classList.add("shake");
         }
       });
@@ -1433,7 +1479,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   $("#oPrompt").addEventListener("click", function () {
     var topic = clip($("#oTopic").value, 120), st = $("#oStat");
     if (!topic) { status(st, "Avval mavzuni yozing.", "bad"); $("#oTopic").focus(); return; }
-    var ta = $("#oPromptOut"); ta.value = oyinPrompt(topic); copyFrom(ta);
+    var ta = $("#oPromptOut"); ta.value = nuP(oyinPrompt(topic)); copyFrom(ta);
     status(st, "Soʻrov nusxalandi. AI ilovasiga qoʻying, uning javobini pastga joylang.", "");
   });
   
@@ -1508,6 +1554,13 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   renderProg();
   setCur();
   route();
+  nuNode(document.body); document.title = nu(document.title);
+  new MutationObserver(function (recs) {
+    recs.forEach(function (r) {
+      if (r.type === "characterData") nuText(r.target);
+      else r.addedNodes.forEach(function (n) { if (n.nodeType === 3 || n.nodeType === 1) nuNode(n); });
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 </body>
