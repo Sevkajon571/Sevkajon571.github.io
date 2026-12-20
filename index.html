@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B7580">
 <meta name="description" content="Oʻzbek tilidagi tarix oʻrganish ilovasi: mavzu boʻyicha slayd va test, video havolalari, tarixiy oʻyinlar.">
 <title>Tarix yoʻli</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
 <style>
 /* Layout: one panel per section (bosh, slayd, rolik, test, oyin), fixed bottom tab bar for thumb reach.
    Palette: turquoise glaze of Samarkand tilework on cool paper, ochre as the single warm note. */
@@ -700,33 +700,47 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   var UZM = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
   function today() { var d = new Date(); return d.getDate() + " " + UZM[d.getMonth()] + " " + d.getFullYear() + "-yil"; }
   function certURL(o) {
-    var W = 1600, H = 1130, c = document.createElement("canvas"); c.width = W; c.height = H;
-    var x = c.getContext("2d"), SER = "Literata, Georgia, serif", SAN = "Inter, system-ui, sans-serif";
-    function ctr(t, y, font, color) { x.font = font; x.fillStyle = color; x.textAlign = "center"; x.fillText(t, W / 2, y); }
-    function fit(t, y, size, weight, family, color, maxW) {
-      while (size > 28) { x.font = weight + " " + size + "px " + family; if (x.measureText(t).width <= maxW) break; size -= 2; }
-      ctr(t, y, weight + " " + size + "px " + family, color);
-    }
-    x.fillStyle = "#FBF8F0"; x.fillRect(0, 0, W, H);
-    x.save(); x.strokeStyle = "rgba(11,117,128,.09)"; x.lineWidth = 2;
-    for (var gx = 0; gx < W; gx += 80) for (var gy = 0; gy < H; gy += 80) {
-      x.strokeRect(gx + 20, gy + 20, 40, 40);
-      x.save(); x.translate(gx + 40, gy + 40); x.rotate(Math.PI / 4); x.strokeRect(-20, -20, 40, 40); x.restore();
-    }
-    x.restore();
-    x.fillStyle = "#FBF8F0"; x.fillRect(110, 110, W - 220, H - 220);
-    x.strokeStyle = "#0B7580"; x.lineWidth = 10; x.strokeRect(70, 70, W - 140, H - 140);
-    x.strokeStyle = "#B9801F"; x.lineWidth = 3; x.strokeRect(100, 100, W - 200, H - 200);
-    ctr("SERTIFIKAT", 270, "700 96px " + SER, "#0B7580");
-    ctr(o.kind, 330, "500 34px " + SAN, "#8F5D0E");
-    ctr("Ushbu sertifikat egasi", 440, "400 36px " + SAN, "#55666E");
-    fit(o.name, 540, 88, "700", SER, "#12222B", W - 360);
-    x.strokeStyle = "#B9801F"; x.lineWidth = 2; x.beginPath(); x.moveTo(380, 575); x.lineTo(W - 380, 575); x.stroke();
-    ctr("mavzu: " + clip(o.topic, 70), 660, "500 40px " + SAN, "#12222B");
-    ctr("Natija: " + o.result, 740, "700 56px " + SER, "#0B7580");
-    ctr("Tarix yoʻli ilovasida muvaffaqiyatli topshirgani uchun berildi.", 830, "400 32px " + SAN, "#55666E");
-    ctr(today(), 920, "500 34px " + SAN, "#12222B");
-    ctr("Muallif: Sevinch Toʻraqulova · Tarix yoʻli", 1005, "400 28px " + SAN, "#8F5D0E");
+    var W = 1600, H = 1200, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"), SAN = "Inter, Arial, system-ui, sans-serif", OR = "#F2561D", YE = "#FAA21B", GR = "#6B6B6B";
+    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H);
+    /* chap lenta */
+    var g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, OR); g.addColorStop(1, YE);
+    x.fillStyle = g; x.beginPath(); x.moveTo(90, 0); x.lineTo(350, 0); x.lineTo(350, 800); x.lineTo(220, 700); x.lineTo(90, 800); x.closePath(); x.fill();
+    x.save(); x.translate(220, 190); x.strokeStyle = "#fff"; x.lineWidth = 7;
+    x.strokeRect(-62, -62, 124, 124); x.rotate(Math.PI / 4); x.strokeRect(-62, -62, 124, 124); x.restore();
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(220, 190, 15, 0, 7); x.fill();
+    x.textAlign = "center"; x.font = "800 50px " + SAN; x.fillText("Tarix yoʻli", 220, 380);
+    x.font = "500 28px " + SAN; x.fillText("tarix ilovasi", 220, 424);
+    /* sarlavha */
+    x.textAlign = "left";
+    var size = 200, tw;
+    do { x.font = "800 " + size + "px " + SAN; tw = x.measureText("SERTIFIKAT").width; size -= 4; } while (tw > 1090 && size > 60);
+    var g2 = x.createLinearGradient(440, 0, 1530, 0); g2.addColorStop(0, OR); g2.addColorStop(1, YE);
+    x.fillStyle = g2; x.fillText("SERTIFIKAT", 440, 360);
+    /* ism */
+    var nm = o.name.toUpperCase(), ns = 72;
+    do { x.font = "700 " + ns + "px " + SAN; ns -= 2; } while (x.measureText(nm).width > 1090 && ns > 30);
+    x.fillStyle = "#111"; x.fillText(nm, 440, 600);
+    x.strokeStyle = "#C9C9C9"; x.lineWidth = 2; x.beginPath(); x.moveTo(440, 640); x.lineTo(1530, 640); x.stroke();
+    /* matn */
+    var txt = "“Tarix yoʻli” ilovasida “" + clip(o.topic, 70) + "” mavzusi boʻyicha " + o.what + " yakunlab, " + o.result + " natija koʻrsatgani uchun sertifikat bilan taqdirlandi!";
+    x.font = "400 38px " + SAN; x.fillStyle = "#444";
+    var words = txt.split(" "), line = "", y = 710;
+    words.forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (x.measureText(t).width > 1090 && line) { x.fillText(line, 440, y); y += 56; line = w; } else line = t;
+    });
+    x.fillText(line, 440, y);
+    /* pastki qism */
+    x.font = "500 32px " + SAN; x.fillStyle = "#111"; x.fillText(today(), 440, 1040);
+    x.font = "400 28px " + SAN; x.fillStyle = GR; x.fillText("Muallif: Sevinch Toʻraqulova", 440, 1085);
+    var m = String(o.result).match(/(\d+)%/), pct = m ? m[1] + "%" : "";
+    var cx = 1380, cy = 980;
+    x.lineWidth = 8; x.strokeStyle = OR; x.beginPath(); x.arc(cx, cy, 100, 0, 7); x.stroke();
+    x.lineWidth = 3; x.strokeStyle = YE; x.beginPath(); x.arc(cx, cy, 84, 0, 7); x.stroke();
+    x.textAlign = "center"; x.fillStyle = YE; x.font = "700 26px " + SAN; x.fillText("★ ★ ★", cx, cy - 36);
+    x.fillStyle = OR; x.font = "800 44px " + SAN; x.fillText(pct, cx, cy + 20);
+    x.fillStyle = GR; x.font = "600 20px " + SAN; x.fillText("NATIJA", cx, cy + 54);
     return c.toDataURL("image/png");
   }
   function showCert(img, a, box, o) {
@@ -735,7 +749,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
       a.download = "sertifikat-" + o.name.replace(/[^\p{L}\p{N}]+/gu, "-") + ".png"; box.hidden = false;
       mark("cert");
     };
-    try { document.fonts.load("700 60px Literata").then(go, go); } catch (e) { go(); }
+    try { Promise.all([document.fonts.load("800 60px Inter"), document.fonts.load("700 60px Inter")]).then(go, go); } catch (e) { go(); }
   }
   var PKEY = "tarix-yoli-prog", PG = { games: 0, wins: 0, perfect: 0, cert: 0 };
   try { var pr = JSON.parse(localStorage.getItem(PKEY) || "null"); if (pr && typeof pr === "object") PG = { games: pr.games | 0, wins: pr.wins | 0, perfect: pr.perfect | 0, cert: pr.cert | 0 }; } catch (e) {}
@@ -1138,7 +1152,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var pass = r >= .7;
     $("#tCertNote").textContent = pass ? "" : "Sertifikat olish uchun kamida 70% (" + Math.ceil(n * .7) + " ta toʻgʻri javob) kerak.";
     mark("play", pass, T.score === n);
-    if (pass) showCert($("#tCertImg"), $("#tCertDl"), $("#tCertBox"), { name: myName(), topic: T.topic || "Tarix", result: T.score + " / " + n + " (" + Math.round(r * 100) + "%)", kind: "TARIX TESTI" });
+    if (pass) showCert($("#tCertImg"), $("#tCertDl"), $("#tCertBox"), { name: myName(), topic: T.topic || "Tarix", result: T.score + " / " + n + " (" + Math.round(r * 100) + "%)", kind: "TARIX TESTI", what: "testni" });
     show("#tResult"); window.scrollTo(0, 0);
   }
   $("#tAgain").addEventListener("click", startTest);
@@ -1254,7 +1268,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     if (!LG) return;
     if (!needName($("#oName"), nt, "Sertifikat uchun ism va familiyangizni yozing.")) return;
     nt.textContent = "";
-    showCert($("#oCertImg"), $("#oCertDl"), $("#oCertBox"), { name: myName(), topic: CT || "Tarix oʻyinlari", result: LG.correct + " / " + LG.total + " (" + Math.round(LG.r * 100) + "%)", kind: ("OʻYIN: " + LG.name).toUpperCase() });
+    showCert($("#oCertImg"), $("#oCertDl"), $("#oCertBox"), { name: myName(), topic: CT || "Tarix oʻyinlari", result: LG.correct + " / " + LG.total + " (" + Math.round(LG.r * 100) + "%)", kind: "OʻYIN", what: "“" + LG.name + "” oʻyinini" });
     $("#oCertBtn").hidden = true;
   });
 
