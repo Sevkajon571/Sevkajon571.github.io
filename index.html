@@ -742,9 +742,11 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   }
   var UZM = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
   function today() { var d = new Date(); return d.getDate() + " " + UZM[d.getMonth()] + " " + d.getFullYear() + "-yil"; }
+  var SIGN = "", SIGN_IMG = null;
+  if (SIGN) { var _im = new Image(); _im.onload = function () { SIGN_IMG = _im; }; _im.src = SIGN; }
   function certURL(o) {
     var W = 1600, H = 1200, c = document.createElement("canvas"); c.width = W; c.height = H;
-    var x = c.getContext("2d"), SAN = "Inter, Arial, system-ui, sans-serif", OR = "#F2561D", YE = "#FAA21B", GR = "#6B6B6B";
+    var x = c.getContext("2d"), SAN = "Inter, Arial, system-ui, sans-serif", OR = "#0B6F78", YE = "#35B8C0", GR = "#6B6B6B";
     var _ft = x.fillText, _mt = x.measureText;
     x.fillText = function (t, a, b) { return _ft.call(x, nuP(String(t)), a, b); };
     x.measureText = function (t) { return _mt.call(x, nuP(String(t))); };
@@ -769,7 +771,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     x.fillStyle = "#111"; x.fillText(nm, 440, 600);
     x.strokeStyle = "#C9C9C9"; x.lineWidth = 2; x.beginPath(); x.moveTo(440, 640); x.lineTo(1530, 640); x.stroke();
     /* matn */
-    var txt = "“Tarix yoʻli” ilovasida “" + clip(o.topic, 70) + "” mavzusi boʻyicha " + o.what + " yakunlab, " + o.result + " natija koʻrsatgani uchun sertifikat bilan taqdirlandi!";
+    var txt = "“Tarix yoʻli” ilovasida “" + clip(o.topic, 70) + "” mavzusi boʻyicha " + o.what + " uchun sertifikat bilan taqdirlandi!";
     x.font = "400 38px " + SAN; x.fillStyle = "#444";
     var words = txt.split(" "), line = "", y = 710;
     words.forEach(function (w) {
@@ -778,15 +780,14 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     });
     x.fillText(line, 440, y);
     /* pastki qism */
-    x.font = "500 32px " + SAN; x.fillStyle = "#111"; x.fillText(today(), 440, 1040);
-    x.font = "400 28px " + SAN; x.fillStyle = GR; x.fillText("Muallif: Sevinch Toʻraqulova", 440, 1085);
-    var m = String(o.result).match(/(\d+)%/), pct = m ? m[1] + "%" : "";
-    var cx = 1380, cy = 980;
-    x.lineWidth = 8; x.strokeStyle = OR; x.beginPath(); x.arc(cx, cy, 100, 0, 7); x.stroke();
-    x.lineWidth = 3; x.strokeStyle = YE; x.beginPath(); x.arc(cx, cy, 84, 0, 7); x.stroke();
-    x.textAlign = "center"; x.fillStyle = YE; x.font = "700 26px " + SAN; x.fillText("★ ★ ★", cx, cy - 36);
-    x.fillStyle = OR; x.font = "800 44px " + SAN; x.fillText(pct, cx, cy + 20);
-    x.fillStyle = GR; x.font = "600 20px " + SAN; x.fillText("NATIJA", cx, cy + 54);
+    x.textAlign = "left"; x.font = "500 32px " + SAN; x.fillStyle = "#111"; x.fillText(today(), 440, 1040);
+    /* imzo */
+    if (SIGN_IMG) {
+      var sw = 340, sh2 = Math.min(150, sw * SIGN_IMG.height / SIGN_IMG.width); sw = sh2 * SIGN_IMG.width / SIGN_IMG.height;
+      x.drawImage(SIGN_IMG, 1350 - sw / 2, 1030 - sh2 - 4, sw, sh2);
+    }
+    x.strokeStyle = "#999"; x.lineWidth = 2; x.beginPath(); x.moveTo(1170, 1040); x.lineTo(1530, 1040); x.stroke();
+    x.textAlign = "center"; x.font = "400 26px " + SAN; x.fillStyle = GR; x.fillText("Muallif: Sevinch Toʻraqulova", 1350, 1080);
     return c.toDataURL("image/png");
   }
   function showCert(img, a, box, o) {
@@ -1198,7 +1199,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     var pass = r >= .7;
     $("#tCertNote").textContent = pass ? "" : "Sertifikat olish uchun kamida 70% (" + Math.ceil(n * .7) + " ta toʻgʻri javob) kerak.";
     mark("play", pass, T.score === n);
-    if (pass) showCert($("#tCertImg"), $("#tCertDl"), $("#tCertBox"), { name: myName(), topic: T.topic || "Tarix", result: T.score + " / " + n + " (" + Math.round(r * 100) + "%)", kind: "TARIX TESTI", what: "testni" });
+    if (pass) showCert($("#tCertImg"), $("#tCertDl"), $("#tCertBox"), { name: myName(), topic: T.topic || "Tarix", result: T.score + " / " + n + " (" + Math.round(r * 100) + "%)", kind: "TARIX TESTI", what: "testni muvaffaqiyatli topshirgani" });
     show("#tResult"); window.scrollTo(0, 0);
   }
   $("#tAgain").addEventListener("click", startTest);
@@ -1314,7 +1315,7 @@ details.card > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
     if (!LG) return;
     if (!needName($("#oName"), nt, "Sertifikat uchun ism va familiyangizni yozing.")) return;
     nt.textContent = "";
-    showCert($("#oCertImg"), $("#oCertDl"), $("#oCertBox"), { name: myName(), topic: CT || "Tarix oʻyinlari", result: LG.correct + " / " + LG.total + " (" + Math.round(LG.r * 100) + "%)", kind: "OʻYIN", what: "“" + LG.name + "” oʻyinini" });
+    showCert($("#oCertImg"), $("#oCertDl"), $("#oCertBox"), { name: myName(), topic: CT || "Tarix oʻyinlari", result: LG.correct + " / " + LG.total + " (" + Math.round(LG.r * 100) + "%)", kind: "OʻYIN", what: "“" + LG.name + "” oʻyinini muvaffaqiyatli yakunlagani" });
     $("#oCertBtn").hidden = true;
   });
 
